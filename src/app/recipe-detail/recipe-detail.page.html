@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ receita?.nome || 'Detalhes da Receita' }}</ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="receita">
+  <div class="recipe-detail-content">
+    
+    <h1 class="recipe-title">{{ receita.nome }}</h1>
+    
+    <img [src]="receita.imagemUrl" [alt]="receita.nome" class="recipe-image">
+
+    <div class="section">
+      <h2 class="section-title">-Ingredientes</h2>
+      <ul class="ingredients-list">
+        <li *ngFor="let item of receita.ingredientes.split('\n')">{{ item }}</li>
+      </ul>
+    </div>
+    
+    <div class="section">
+      <h2 class="section-title">-Modo de Preparo</h2>
+      <ol class="preparation-steps">
+        <li *ngFor="let step of receita.preparo.split('\n')">{{ step }}</li>
+      </ol>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-content *ngIf="!receita">
+    <p class="ion-text-center ion-padding">Receita não encontrada.</p>
+</ion-content>

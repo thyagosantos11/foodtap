@@ -1,0 +1,126 @@
+// src/app/recipe-detail/recipe-detail.page.scss
+
+ion-header {
+  ion-toolbar {
+    --background: #fff8f0; // Cor de fundo do header, similar ao home
+    color: #333;
+
+    ion-title {
+      font-weight: bold;
+      color: #333;
+      text-align: center; // Centraliza o título da toolbar
+    }
+
+    ion-back-button {
+      --color: #cc6633; // Cor do botão de voltar
+    }
+  }
+}
+
+ion-content {
+  --background: #fff8f0; // Cor de fundo da tela
+
+  .recipe-detail-content {
+    padding: 20px;
+    background-color: #fff8f0; // Garante a cor de fundo
+
+    .recipe-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    .recipe-image {
+      width: 100%;
+      height: 200px; // Altura fixa para a imagem
+      object-fit: cover; // Corta a imagem para preencher
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .section {
+      background-color: #ffffff; // Fundo branco para as seções de texto
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #cc6633; // Cor laranja/marrom para o título da seção
+        margin-top: 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #f0f0f0; // Linha sutil abaixo do título
+        padding-bottom: 10px;
+      }
+
+      .ingredients-list,
+      .preparation-steps {
+        margin: 0;
+        padding-left: 20px; // Padding para os marcadores de lista
+        color: #555; // Cor do texto da lista
+        font-size: 16px;
+        line-height: 1.6; // Espaçamento entre as linhas
+
+        li {
+          margin-bottom: 8px;
+
+          // Estiliza os marcadores de lista (bolinhas ou números)
+          &::marker {
+            color: #cc6633; // Cor dos marcadores
+            font-weight: bold;
+          }
+        }
+      }
+
+      .preparation-steps {
+        li {
+          // Garante que os números dos passos tenham a cor desejada
+          &::marker {
+            color: #cc6633;
+          }
+        }
+      }
+    }
+
+    .scroll-down-indicator {
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 10px; // Para dar um pouco de espaço no fim
+      ion-icon {
+        font-size: 30px;
+        color: #cc6633;
+        animation: bounce 2s infinite; // Animação de "bounce" para chamar atenção
+      }
+    }
+  }
+}
+
+// Keyframes para a animação de bounce
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+// Estilo para a mensagem de receita não encontrada
+//  ion-content *ngIf="!receita" {
+//   --background: #fff8f0; // Garante a cor de fundo
+//   p {
+//     color: #cc6633;
+//     font-size: 18px;
+//     font-weight: 500;
+//     margin-top: 40px;
+//   }
+// }
